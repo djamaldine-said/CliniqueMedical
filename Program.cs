@@ -6,11 +6,13 @@ class Program
     {
         try
         {
-            DatabaseInitializer.Initialize();
-            DatabaseInitializer.SeedData();
+            // DatabaseInitializer.Initialize();
+            // DatabaseInitializer.SeedData();
             
-            // Vérifier les données insérées
-            DataVerification.VerifierDonnees();
+            // // Vérifier les données insérées
+            // DataVerification.VerifierDonnees();
+        
+            
         }
         catch (Exception ex)
         {

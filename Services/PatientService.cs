@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,12 +37,23 @@ public class PatientService
         if (string.IsNullOrWhiteSpace(numeroSecuriteSociale))
             return new List<Patient>();
 
-        var normalized = numeroSecuriteSociale.Trim().ToLower();
-
-        return await hopitalContext.Patients
-            .Where(p => p.NumeroSecuriteSociale.ToLower() == normalized)
+        var normalized = Regex.Replace(numeroSecuriteSociale.Trim(), @"[\s\-]","");
+          return await hopitalContext.Patients
+            .Where(p => p.NumeroSecuriteSociale.Replace(" ", "").Replace("-", "") == normalized)
             .AsNoTracking()
             .ToListAsync();
+}
+
+// Méthode de validation avec Regex
+private bool EstNumeroSecuriteSocialeValide(string numero)
+{
+    if (string.IsNullOrWhiteSpace(numero) || numero.Length != 15)
+        return false;
+
+    // Regex pour valider le format NIR (Numéro INSEE)
+    var regex = new Regex(@"^[12][0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[1-9][0-9]|2[AB])[0-9]{3}[0-9]{3}[0-9]{2}$");
+    return regex.IsMatch(numero);
+
     }
 
     /// <summary>
